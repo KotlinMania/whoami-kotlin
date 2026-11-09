@@ -1,21 +1,21 @@
 #if canImport(Testing)
 import Testing
-import Template
+import Whoami
 
-@Suite("Template Swift Export Tests")
-struct TemplateExportTests {
-    @Test("Template swift module imported cleanly")
+@Suite("Whoami Module Smoke Tests")
+struct WhoamiModuleSmokeTests {
+    @Test("Whoami swift module imported cleanly")
     func testSwiftModuleLoads() throws {
-        #expect(Bool(true), "Template swift module imported cleanly")
+        #expect(Arch.Arm64.shared.toString() == "arm64")
     }
 }
 #elseif canImport(XCTest)
 import XCTest
-import Template
+import Whoami
 
-final class TemplateExportTests: XCTestCase {
+final class WhoamiModuleSmokeTests: XCTestCase {
     func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "Template swift module imported cleanly")
+        XCTAssertTrue(Arch.Arm64.shared.toString() == "arm64")
     }
 }
 #endif
