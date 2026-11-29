@@ -581,7 +581,7 @@ internal object WindowsOs : Target {
         when (val ext = extendedName(ExtendedNameFormat.UserPrincipal)) {
             is RustResult.Ok -> ext
             is RustResult.Err -> {
-                if (ext.error.kind() == ErrorKind.NotFound) {
+                if (ext.error.kind == ErrorKind.NotFound) {
                     username()
                 } else {
                     ext

@@ -101,7 +101,7 @@ class ArchTest {
         assertTrue(unknownWidth.isFailure)
         assertTrue(unknownWidth.isErr())
         assertNull(unknownWidth.getOrNull())
-        assertEquals(ErrorKind.InvalidData, unknownWidth.unwrapErr().kind())
+        assertEquals(ErrorKind.InvalidData, unknownWidth.unwrapErr().kind)
         assertEquals("Tried getting width of unknown arch (mystery)", unknownWidth.unwrapErr().message)
         assertFailsWith<IllegalStateException> { unknownWidth.getOrThrow() }
     }

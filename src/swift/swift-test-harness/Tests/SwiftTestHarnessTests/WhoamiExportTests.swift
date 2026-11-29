@@ -74,5 +74,13 @@ struct WhoamiExportTests {
         #expect(fallibleHost.isSuccess)
         let fallibleUser = fallible.username()
         #expect(fallibleUser.isSuccess)
+        let fallibleAccount = fallible.account()
+        #expect(fallibleAccount.isSuccess)
+        let fallibleDevice = fallible.devicename()
+        #expect(fallibleDevice.isSuccess)
+        let fallibleDistro = fallible.distro()
+        #expect(fallibleDistro.isSuccess)
+        let langsOutcome = Whoami.langs()
+        #expect(langsOutcome.isSuccess != langsOutcome.isFailure)
     }
 }

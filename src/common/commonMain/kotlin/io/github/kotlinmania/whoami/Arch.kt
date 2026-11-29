@@ -329,10 +329,6 @@ public class WhoamiError internal constructor(
     public val message: String,
     public val rawOsError: Int? = null,
 ) {
-    public fun kind(): ErrorKind = kind
-
-    public fun rawOsError(): Int? = rawOsError
-
     public fun fmt(f: StringBuilder) {
         if (message.isNotEmpty()) {
             f.append(message)

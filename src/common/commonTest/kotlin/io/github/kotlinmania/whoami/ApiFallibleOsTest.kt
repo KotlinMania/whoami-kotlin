@@ -162,7 +162,7 @@ class ApiFallibleOsTest {
 
         val emptyRejected = unixLang(mapEnvLookup(mapOf("LANG" to "")))
         assertTrue(emptyRejected.isErr())
-        assertEquals(ErrorKind.NotFound, emptyRejected.unwrapErr().kind())
+        assertEquals(ErrorKind.NotFound, emptyRejected.unwrapErr().kind)
     }
 
     @Test

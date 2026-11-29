@@ -31,11 +31,11 @@ class ResultConversionsTest {
 
         val intoResult = nonUtf8.intoString()
         assertTrue(intoResult.isFailure)
-        assertEquals(ErrorKind.InvalidData, intoResult.unwrapErr().kind())
+        assertEquals(ErrorKind.InvalidData, intoResult.unwrapErr().kind)
 
         val convResult = stringFromOs(nonUtf8)
         assertTrue(convResult.isFailure)
-        assertEquals(ErrorKind.InvalidData, convResult.unwrapErr().kind())
+        assertEquals(ErrorKind.InvalidData, convResult.unwrapErr().kind)
         assertFailsWith<IllegalStateException> { convResult.expect("utf8 required") }
     }
 
@@ -55,8 +55,8 @@ class ResultConversionsTest {
     @Test
     fun whoamiErrorAndOutcomeWrappersFormatAndCompareCleanly() {
         val rawNotFound = WhoamiError.fromRawOsError(2)
-        assertEquals(ErrorKind.NotFound, rawNotFound.kind())
-        assertEquals(2, rawNotFound.rawOsError())
+        assertEquals(ErrorKind.NotFound, rawNotFound.kind)
+        assertEquals(2, rawNotFound.rawOsError)
         assertTrue(rawNotFound.debugString().contains("NotFound"))
         assertTrue(rawNotFound.debugString().contains("code: 2"))
 
