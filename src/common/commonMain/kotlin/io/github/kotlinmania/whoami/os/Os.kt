@@ -8,26 +8,39 @@ import io.github.kotlinmania.whoami.OsString
 import io.github.kotlinmania.whoami.Platform
 import io.github.kotlinmania.whoami.WhoamiError
 import io.github.kotlinmania.whoami.WhoamiRustResult
+import io.github.kotlinmania.whoami.os.unix.UnixOs
+import io.github.kotlinmania.whoami.os.unix.readUnixEnvVar
+import io.github.kotlinmania.whoami.os.unix.unixHostKind
+import io.github.kotlinmania.whoami.os.wasi.WasiOs
+import io.github.kotlinmania.whoami.os.web.WebOs
+import io.github.kotlinmania.whoami.os.windows.WindowsOs
 import io.github.kotlinmania.rustlang.core.result.Result as RustResult
 
 /**
- * Marker singleton representing the active operating system target.
+ * Implement [Target] for [Os] to add platform support for a target.
  */
 internal object Os {
-    fun current(): Target = platformTargetOs()
+    fun current(): Target =
+        when (val kind = unixHostKind()) {
+            1 -> WindowsOs
+            2, 3, 4, 5, 6, 7, 8, 9 -> UnixOs(kind)
+            10 -> WebOs()
+            11 -> WasiOs()
+            else -> TargetOs(kind)
+        }
 }
 
 /**
- * Target platform support contract implemented by each operating system backend.
+ * Target platform support.
  */
 internal interface Target {
     /**
-     * Return a colon- or semicolon-delimited string of language/COUNTRY codes.
+     * Return a semicolon-delimited string of `language/COUNTRY` codes.
      */
     fun langs(): WhoamiRustResult<String>
 
     /**
-     * Return the user's real (full) name.
+     * Return the user's "real" / "full" name.
      */
     fun realname(): WhoamiRustResult<OsString>
 
@@ -37,7 +50,7 @@ internal interface Target {
     fun username(): WhoamiRustResult<OsString>
 
     /**
-     * Return the computer's pretty device name.
+     * Return the computer's "fancy" / "pretty" name.
      */
     fun devicename(): WhoamiRustResult<OsString>
 
@@ -47,7 +60,7 @@ internal interface Target {
     fun hostname(): WhoamiRustResult<String>
 
     /**
-     * Return the operating system distribution's name.
+     * Return the OS distribution's name.
      */
     fun distro(): WhoamiRustResult<String>
 
@@ -67,7 +80,7 @@ internal interface Target {
     fun arch(): WhoamiRustResult<Arch>
 
     /**
-     * Return the user's account name (usually just the username, or including an account server hostname).
+     * Return the user's account name (usually just the username, but may include an account server hostname).
      */
     fun account(): WhoamiRustResult<OsString> = username()
 }
@@ -78,35 +91,33 @@ internal fun errNullRecord(): WhoamiError = WhoamiError.new(ErrorKind.NotFound, 
 
 internal fun errEmptyRecord(): WhoamiError = WhoamiError.new(ErrorKind.NotFound, "Empty record")
 
-internal fun unixLang(readEnvVar: (String) -> WhoamiRustResult<String>): WhoamiRustResult<String> {
-    // Follows GNU gettext locale environment variable precedence: LC_ALL, then LANG,
-    // with LANGUAGE taking precedence only when localization is enabled (not "C").
+/**
+ * Resolve Unix locale environment variables following GNU gettext precedence (`LC_ALL` -> `LANG`,
+ * overridden by `LANGUAGE` when localization is not `"C"`).
+ */
+internal fun unixLang(
+    readEnvVar: (String) -> WhoamiRustResult<String> = ::readUnixEnvVar,
+): WhoamiRustResult<String> {
     val locale = readEnvVar("LC_ALL").orElse { readEnvVar("LANG") }
     val resolved =
-        when {
-            locale is RustResult.Ok && locale.value != "C" -> readEnvVar("LANGUAGE").or(locale)
-            else -> locale
+        when (locale) {
+            is RustResult.Ok -> {
+                if (locale.value != "C") {
+                    readEnvVar("LANGUAGE").or(locale)
+                } else {
+                    locale
+                }
+            }
+            is RustResult.Err -> locale
         }
     return when (resolved) {
         is RustResult.Ok -> {
             if (resolved.value.isEmpty()) {
                 RustResult.Err(errEmptyRecord())
             } else {
-                RustResult.Ok(resolved.value)
+                resolved
             }
         }
         is RustResult.Err -> resolved
     }
 }
-
-internal fun envLookupFromMap(values: Map<String, String?>): (String) -> WhoamiRustResult<String> =
-    { name ->
-        val raw = values[name]
-        if (raw == null) {
-            RustResult.Err(WhoamiError.new(ErrorKind.NotFound, "environment variable not found: $name"))
-        } else {
-            RustResult.Ok(raw)
-        }
-    }
-
-internal expect fun platformTargetOs(): Target

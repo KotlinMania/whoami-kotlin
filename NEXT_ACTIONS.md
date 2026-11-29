@@ -5,11 +5,11 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 16/17 (94.1%)
-- **Function parity:** 115/133 matched (target 272) — 86.5%
-- **Class/type parity:** 11/18 matched (target 92) — 61.1%
-- **Combined symbol parity:** 126/151 matched (target 364) — 83.4%
-- **Average inline-code cosine:** 0.21 (function body across 16 matched files)
-- **Average documentation cosine:** 0.51 (doc text across 16 matched files)
+- **Function parity:** 129/133 matched (target 369) — 97.0%
+- **Class/type parity:** 18/18 matched (target 114) — 100.0%
+- **Combined symbol parity:** 147/151 matched (target 483) — 97.4%
+- **Average inline-code cosine:** 0.22 (function body across 16 matched files)
+- **Average documentation cosine:** 0.49 (doc text across 16 matched files)
 - **Cheat-zeroed Files:** 0
 - **Critical Issues:** 15 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
@@ -40,51 +40,40 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 1/1 matched
 - **Missing types:** _none_
 
-### 2. os.unix
+### 2. os.redox
 
-- **Target:** `os.Unix`
-- **Similarity:** 0.03
+- **Target:** `redox.Redox`
+- **Similarity:** 0.13
 - **Dependents:** 0
-- **Priority Score:** 122209.7
-- **Functions:** 10/19 matched
-- **Missing functions:** `strlen`, `strlen_gecos`, `os_from_cstring_gecos`, `os_from_cstring`, `os_from_cfstring`, `getpwuid`, `default`, `uname`, `uname`
-- **Types:** 0/3 matched
-- **Missing types:** `PassWd`, `Name`, `UtsName`
+- **Priority Score:** 22408.7
+- **Functions:** 20/22 matched (target 35)
+- **Missing functions:** `euid`, `egid`
+- **Types:** 2/2 matched (target 3)
+- **Missing types:** _none_
 
-### 3. os.redox
+### 3. os.unix
 
-- **Target:** `os.Redox`
-- **Similarity:** 0.11
+- **Target:** `unix.Unix`
+- **Similarity:** 0.19
 - **Dependents:** 0
-- **Priority Score:** 62408.9
-- **Functions:** 18/22 matched (target 25)
-- **Missing functions:** `to_io_error`, `euid`, `egid`, `hostname`
-- **Types:** 0/2 matched (target 3)
-- **Missing types:** `Passwd`, `Uname`
+- **Priority Score:** 12208.1
+- **Functions:** 18/19 matched (target 51)
+- **Missing functions:** `uname`
+- **Types:** 3/3 matched (target 6)
+- **Missing types:** _none_
 
 ### 4. os.windows
 
-- **Target:** `os.Windows`
-- **Similarity:** 0.09
+- **Target:** `windows.Windows`
+- **Similarity:** 0.15
 - **Dependents:** 0
-- **Priority Score:** 51709.1
-- **Functions:** 10/13 matched (target 14)
-- **Missing functions:** `extended_name`, `username`, `proc`
-- **Types:** 2/4 matched (target 6)
-- **Missing types:** `OsVersionInfoEx`, `SystemInfo`
-
-### 5. os.web
-
-- **Target:** `os.Web`
-- **Similarity:** 0.10
-- **Dependents:** 0
-- **Priority Score:** 21109.0
-- **Functions:** 9/11 matched (target 12)
-- **Missing functions:** `user_agent`, `document_domain`
-- **Types:** 0/0 matched (target 1)
+- **Priority Score:** 11708.5
+- **Functions:** 12/13 matched (target 41)
+- **Missing functions:** `proc`
+- **Types:** 4/4 matched (target 25)
 - **Missing types:** _none_
 
-### 6. api
+### 5. api
 
 - **Target:** `Api`
 - **Similarity:** 0.12
@@ -93,6 +82,17 @@ Every matched file is listed below with function and type symbol parity.
 - **Functions:** 15/15 matched (target 92)
 - **Missing functions:** _none_
 - **Types:** 0/0 matched (target 4)
+- **Missing types:** _none_
+
+### 6. os.web
+
+- **Target:** `web.Web`
+- **Similarity:** 0.09
+- **Dependents:** 0
+- **Priority Score:** 1109.1
+- **Functions:** 11/11 matched (target 23)
+- **Missing functions:** _none_
+- **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
 ### 7. fallible
@@ -109,9 +109,9 @@ Every matched file is listed below with function and type symbol parity.
 ### 8. os.target
 
 - **Target:** `os.Target`
-- **Similarity:** 0.15
+- **Similarity:** 0.13
 - **Dependents:** 0
-- **Priority Score:** 908.5
+- **Priority Score:** 908.7
 - **Functions:** 9/9 matched
 - **Missing functions:** _none_
 - **Types:** 0/0 matched (target 1)
@@ -119,22 +119,22 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 9. os.wasi
 
-- **Target:** `os.Wasi`
-- **Similarity:** 0.16
+- **Target:** `wasi.Wasi`
+- **Similarity:** 0.14
 - **Dependents:** 0
-- **Priority Score:** 908.4
-- **Functions:** 9/9 matched
+- **Priority Score:** 908.6
+- **Functions:** 9/9 matched (target 18)
 - **Missing functions:** _none_
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
 ### 10. os.daku
 
-- **Target:** `os.Daku`
-- **Similarity:** 0.17
+- **Target:** `daku.Daku`
+- **Similarity:** 0.16
 - **Dependents:** 0
-- **Priority Score:** 908.3
-- **Functions:** 9/9 matched
+- **Priority Score:** 908.4
+- **Functions:** 9/9 matched (target 18)
 - **Missing functions:** _none_
 - **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
@@ -145,7 +145,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Similarity:** 0.40
 - **Dependents:** 0
 - **Priority Score:** 706.0
-- **Functions:** 5/5 matched (target 7)
+- **Functions:** 5/5 matched (target 6)
 - **Missing functions:** _none_
 - **Types:** 2/2 matched
 - **Missing types:** _none_

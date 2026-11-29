@@ -10,13 +10,9 @@ import io.github.kotlinmania.whoami.WhoamiError
 import io.github.kotlinmania.whoami.WhoamiRustResult
 import io.github.kotlinmania.rustlang.core.result.Result as RustResult
 
-/**
- * Fallback target implementation for platforms without dedicated OS bindings.
- */
-internal class FallbackOs(
-    private val targetOsName: String = "unknown",
+internal class TargetOs(
+    private val hostKind: Int = 0,
     private val pointerWidthBits: Int = 64,
-    private val dakuEnabled: Boolean = false,
 ) : Target {
     override fun langs(): WhoamiRustResult<String> = RustResult.Ok("en/US")
 
@@ -33,35 +29,18 @@ internal class FallbackOs(
     override fun desktopEnv(): DesktopEnv = DesktopEnv.Unknown("Unknown")
 
     override fun platform(): Platform =
-        if (dakuEnabled) {
-            Platform.Unknown("Daku")
-        } else {
-            when (targetOsName) {
-                "wasi" -> Platform.Unknown("WASI")
-                "windows" -> Platform.Windows
-                "macos" -> Platform.MacOS
-                "redox" -> Platform.Redox
-                "linux" -> Platform.Linux
-                "android" -> Platform.Android
-                "tvos" -> Platform.Unknown("tvOS")
-                "watchos" -> Platform.Unknown("watchOS")
-                "ios" -> Platform.Unknown("iOS")
-                "fuchsia" -> Platform.Fuchsia
-                "illumos" -> Platform.Illumos
-                "dragonfly", "freebsd", "netbsd", "openbsd" -> Platform.Bsd
-                "haiku" -> Platform.Unknown("Haiku")
-                "vxworks" -> Platform.Unknown("VxWorks")
-                "nto" -> Platform.Unknown("QNX Neutrino")
-                "horizon" -> Platform.Nintendo
-                "vita" -> Platform.PlayStation
-                "hurd" -> Platform.Hurd
-                "aix" -> Platform.Unknown("AIX OS")
-                "espidf" -> Platform.Unknown("ESP-IDF")
-                "emscripten" -> Platform.Unknown("Emscripten")
-                "solaris" -> Platform.Unknown("Solaris")
-                "l4re" -> Platform.Unknown("L4 Runtime Environment")
-                else -> Platform.Unknown("Unknown")
-            }
+        when (hostKind) {
+            1 -> Platform.Windows
+            2 -> Platform.MacOS
+            3 -> Platform.Unknown("iOS")
+            4 -> Platform.Unknown("tvOS")
+            5 -> Platform.Unknown("watchOS")
+            6 -> Platform.Android
+            7 -> Platform.Linux
+            8 -> Platform.Bsd
+            9 -> Platform.Illumos
+            11 -> Platform.Unknown("WASI")
+            else -> Platform.Unknown("Unknown")
         }
 
     override fun arch(): WhoamiRustResult<Arch> =
@@ -70,10 +49,7 @@ internal class FallbackOs(
             32 -> RustResult.Ok(Arch.Wasm32)
             else ->
                 RustResult.Err(
-                    WhoamiError.new(
-                        ErrorKind.Other,
-                        "Unexpected pointer width for target platform",
-                    ),
+                    WhoamiError.new(ErrorKind.Other, "Unexpected pointer width for target platform"),
                 )
         }
 }
