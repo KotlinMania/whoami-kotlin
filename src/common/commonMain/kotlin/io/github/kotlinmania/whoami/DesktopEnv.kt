@@ -1,7 +1,9 @@
 // port-lint: source desktop_env.rs
 package io.github.kotlinmania.whoami
 
-// FIXME: V2: Move `Unknown` variants to the top of the enum.
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
+
+// Note: V2: Move Unknown variants to the top of the enum.
 
 /**
  * The desktop environment of a system.
@@ -40,7 +42,7 @@ public sealed class DesktopEnv {
     /**
      * KDE Plasma desktop environment.
      */
-    // FIXME: Rename to `Plasma` in whoami 2.0.0.
+    // Note: Rename to Plasma in whoami 2.0.0.
     public data object Kde : DesktopEnv()
 
     /**
@@ -100,29 +102,62 @@ public sealed class DesktopEnv {
         public val name: String,
     ) : DesktopEnv()
 
-    private fun fmt(): String =
-        when (this) {
-            Gnome -> "Gnome"
-            Windows -> "Windows"
-            Lxde -> "LXDE"
-            Openbox -> "Openbox"
-            Mate -> "Mate"
-            Xfce -> "XFCE"
-            Kde -> "KDE"
-            Cinnamon -> "Cinnamon"
-            I3 -> "I3"
-            Aqua -> "Aqua"
-            Ios -> "IOS"
-            Android -> "Android"
-            WebBrowser -> "Web Browser"
-            Console -> "Console"
-            Ubuntu -> "Ubuntu"
-            Ermine -> "Ermine"
-            Orbital -> "Orbital"
-            is Unknown -> "Unknown: $name"
+    public fun fmt(f: StringBuilder) {
+        if (this is Unknown) {
+            f.append("Unknown: ")
         }
+        f.append(
+            when (this) {
+                Gnome -> "Gnome"
+                Windows -> "Windows"
+                Lxde -> "LXDE"
+                Openbox -> "Openbox"
+                Mate -> "Mate"
+                Xfce -> "XFCE"
+                Kde -> "KDE"
+                Cinnamon -> "Cinnamon"
+                I3 -> "I3"
+                Aqua -> "Aqua"
+                Ios -> "IOS"
+                Android -> "Android"
+                WebBrowser -> "Web Browser"
+                Console -> "Console"
+                Ubuntu -> "Ubuntu"
+                Ermine -> "Ermine"
+                Orbital -> "Orbital"
+                is Unknown -> name
+            },
+        )
+    }
 
-    final override fun toString(): String = fmt()
+    public fun debugFmt(f: StringBuilder) {
+        when (this) {
+            Gnome -> DebugTuple(f, "Gnome").finish()
+            Windows -> DebugTuple(f, "Windows").finish()
+            Lxde -> DebugTuple(f, "Lxde").finish()
+            Openbox -> DebugTuple(f, "Openbox").finish()
+            Mate -> DebugTuple(f, "Mate").finish()
+            Xfce -> DebugTuple(f, "Xfce").finish()
+            Kde -> DebugTuple(f, "Kde").finish()
+            Cinnamon -> DebugTuple(f, "Cinnamon").finish()
+            I3 -> DebugTuple(f, "I3").finish()
+            Aqua -> DebugTuple(f, "Aqua").finish()
+            Ios -> DebugTuple(f, "Ios").finish()
+            Android -> DebugTuple(f, "Android").finish()
+            WebBrowser -> DebugTuple(f, "WebBrowser").finish()
+            Console -> DebugTuple(f, "Console").finish()
+            Ubuntu -> DebugTuple(f, "Ubuntu").finish()
+            Ermine -> DebugTuple(f, "Ermine").finish()
+            Orbital -> DebugTuple(f, "Orbital").finish()
+            is Unknown -> DebugTuple(f, "Unknown").fieldWith { appendDebugString(it, name) }.finish()
+        }
+    }
+
+    public fun debugString(): String = buildString { debugFmt(this) }
+
+    public fun clone(): DesktopEnv = if (this is Unknown) copy() else this
+
+    final override fun toString(): String = buildString { fmt(this) }
 
     /**
      * Returns true if the desktop environment is based on GTK.
