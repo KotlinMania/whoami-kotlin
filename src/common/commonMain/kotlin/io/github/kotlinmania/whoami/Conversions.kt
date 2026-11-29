@@ -2,7 +2,6 @@
 package io.github.kotlinmania.whoami
 
 import io.github.kotlinmania.rustlang.core.str.converts.fromUtf8
-import io.github.kotlinmania.rustlang.core.result.Result as RustResult
 
 internal fun stringFromOsRust(string: OsString): WhoamiRustResult<String> {
     val rawBytes = string.intoBytes()
