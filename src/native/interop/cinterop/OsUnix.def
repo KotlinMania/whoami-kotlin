@@ -1,0 +1,7 @@
+package = io.github.kotlinmania.whoami.os.unix.cinterop
+headers = os_unix_wrapper.h
+headerFilter = os_unix_wrapper.h
+compilerOpts = -Isrc/native/interop/cinterop
+staticLibraries = os_unix_wrapper.a
+noStringConversion = whoamiOsUnixGetenv whoamiOsUnixReadFile
+linkerOpts.mingw = -lws2_32

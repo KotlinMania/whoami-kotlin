@@ -1,0 +1,7 @@
+package = io.github.kotlinmania.whoami.os.windows.cinterop
+headers = os_windows_wrapper.h
+headerFilter = os_windows_wrapper.h
+compilerOpts = -Isrc/native/interop/cinterop
+staticLibraries = os_windows_wrapper.a
+noStringConversion = whoamiOsWindowsGetUserNameW whoamiOsWindowsDistroExternGetProcAddress
+linkerOpts.mingw = -lsecur32 -ladvapi32
