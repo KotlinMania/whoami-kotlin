@@ -1,6 +1,6 @@
 # port-lint Proposed Changes
 
-**Generated:** 2026-11-28
+**Generated:** 2026-12-10
 **Source:** tmp/whoami/src
 **Target:** src/common/commonMain/kotlin/io/github/kotlinmania/whoami
 

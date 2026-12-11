@@ -5,9 +5,9 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 16/17 (94.1%)
-- **Function parity:** 129/133 matched (target 369) — 97.0%
+- **Function parity:** 129/133 matched (target 367) — 97.0%
 - **Class/type parity:** 18/18 matched (target 114) — 100.0%
-- **Combined symbol parity:** 147/151 matched (target 483) — 97.4%
+- **Combined symbol parity:** 147/151 matched (target 481) — 97.4%
 - **Average inline-code cosine:** 0.22 (function body across 16 matched files)
 - **Average documentation cosine:** 0.49 (doc text across 16 matched files)
 - **Cheat-zeroed Files:** 0
@@ -167,7 +167,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Similarity:** 0.25
 - **Dependents:** 0
 - **Priority Score:** 507.5
-- **Functions:** 3/3 matched (target 42)
+- **Functions:** 3/3 matched (target 40)
 - **Missing functions:** _none_
 - **Types:** 2/2 matched (target 30)
 - **Missing types:** _none_
